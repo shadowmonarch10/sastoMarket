@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-warm-ivory: 251 247 240; /* #FBF7F0 */
+  --color-pure-white: 255 255 255;
+  --color-brick-red: 158 61 43; /* #9E3D2B */
+  --color-brick-dark: 125 46 32;
+  --color-brick-light: 187 86 66;
+  --color-dark-wood: 59 36 24; /* #3B2418 */
+  --color-wood-dark: 43 25 16;
+  --color-wood-light: 83 58 44;
+  --color-brass-gold: 217 164 65; /* #D9A441 */
+  --color-brass-dark: 164 118 36;
+  --color-brass-light: 232 190 111;
+  --color-peacock-teal: 31 111 107; /* #1F6F6B */
+  --color-hero-brick-brown: 90 42 28; /* #5A2A1C */
+}
+
+body {
+  @apply bg-cream text-charcoal font-body antialiased;
+}
+h1, h2, h3, h4 {
+  @apply font-display text-indigo;
+}
+::selection {
+  @apply bg-marigold/40 text-indigo-dark;
+}
+
+button, a, select, input {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2;
+}
+
+.brand-link:focus-visible {
+  outline: 2px solid rgb(var(--color-brick-red));
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.lattice-border {
+  height: 10px;
+  flex: none;
+  background-color: rgb(var(--color-warm-ivory));
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0 7px, rgb(var(--color-brick-red) / 0.9) 7px 8px, transparent 8px 16px),
+    repeating-linear-gradient(-45deg, transparent 0 7px, rgb(var(--color-brass-gold) / 0.95) 7px 8px, transparent 8px 16px);
+  border-block: 1px solid rgb(var(--color-dark-wood) / 0.08);
+}
+
+.hero-brick-background {
+  background-color: rgb(var(--color-hero-brick-brown));
+}
+
+@layer components {
+  .surface-panel {
+    @apply rounded-2xl border border-charcoal/10 bg-surface;
+    box-shadow: 0 8px 30px rgb(var(--color-dark-wood) / 0.06);
+  }
+
+  .product-card {
+    @apply overflow-hidden rounded-2xl border border-charcoal/10 bg-surface transition duration-300 hover:-translate-y-1 hover:border-crimson/35;
+    box-shadow: 0 8px 30px rgb(var(--color-dark-wood) / 0.05);
+  }
+
+  .product-card:hover {
+    box-shadow: 0 16px 40px rgb(var(--color-dark-wood) / 0.13);
+  }
+
+  .button-primary {
+    @apply rounded-xl bg-indigo px-5 py-2.5 font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-indigo-dark hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .button-cta {
+    @apply rounded-xl bg-marigold px-5 py-2.5 font-semibold text-charcoal shadow-sm transition hover:-translate-y-0.5 hover:bg-marigold-dark hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .button-secondary {
+    @apply rounded-xl border-2 border-indigo px-5 py-2.5 font-semibold text-indigo transition hover:-translate-y-0.5 hover:bg-indigo hover:text-white;
+  }
+
+  .field-control {
+    @apply w-full rounded-xl border border-charcoal/15 bg-cream/40 px-3.5 py-3 text-sm transition placeholder:text-charcoal/70 focus:border-marigold focus:bg-white;
+  }
+
+  .status-badge {
+    @apply inline-flex w-fit items-center rounded-full px-2 py-0.5 text-[11px] font-semibold;
+  }
+
+  .status-badge-success {
+    @apply bg-teal/10 text-teal;
+  }
+
+  .status-badge-danger {
+    @apply bg-crimson/10 text-crimson;
+  }
+
+  .table-shell {
+    @apply overflow-x-auto rounded-xl border border-charcoal/10 bg-white shadow-sm;
+  }
+
+  .table-shell table {
+    @apply min-w-full;
+  }
+
+  .table-shell thead {
+    @apply bg-cream/70 text-charcoal/70;
+  }
+
+  .table-shell th {
+    @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide;
+  }
+
+  .table-shell td {
+    @apply border-t border-charcoal/5 px-4 py-3;
+  }
+}
